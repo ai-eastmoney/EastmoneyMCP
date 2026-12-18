@@ -91,7 +91,7 @@ curl -fsSL https://mxapi.eastmoney.com/mxds/doc/mcp-install.md
 | `mx_fund_finance_data` | 查已知基金的发行资料、净值与业绩、份额、资产配置和持仓 | 最多 500 只 |
 | `mx_bond_finance_data` | 查已知债券的发行与兑付、报价估值、久期、凸性、评级及转股条款 | 最多 500 只 |
 | `mx_index_block_finance_data` | 查已知指数和板块的点位、涨跌幅、技术指标、估值和成分聚合指标 | 最多 500 个 |
-| `mx_comprehensive_finance_data` | 期货、期权、日韩台德股、发行人及非上市公司等走 MX。理财、外汇、养老金产品和利率走 MQL | MX 最多 500 个标的或实体 |
+| `mx_comprehensive_finance_data` | 查期货、期权、日韩台德股、发行人及非上市公司、理财、外汇、养老金产品和利率 | 最多 500 个标的或实体 |
 | `mx_macro_data` | 查按地区、行业或统计口径发布的经济数据，例如 CPI、社融、产量、库存和产业价格 | — |
 | `mx_stocks_screener` | 用条件或排序找候选标的，例如按估值筛 A 股、按规模筛 ETF | 每次筛一个品种 |
 | `mx_finance_search_news` | 找财经新闻、券商研报、机构评级、目标价与行业观点 | — |
