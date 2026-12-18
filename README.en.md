@@ -1,10 +1,6 @@
 <div align="center">
 
-<h1>
-<img src="https://raw.githubusercontent.com/ai-eastmoney/.github/main/profile/mx-logo.png" width="30" height="30" align="absmiddle" alt="">
- 
-EastmoneyMCP · Eastmoney Miaoxiang MCP
-</h1>
+<h1><img src="https://raw.githubusercontent.com/ai-eastmoney/.github/main/profile/mx-logo.png" width="30" height="30" align="absmiddle" alt=""> EastmoneyMCP · 东方财富妙想 MCP</h1>
 
 [简体中文](./README.md) · **English**
 
