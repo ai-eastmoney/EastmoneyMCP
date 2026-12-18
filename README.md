@@ -1,8 +1,12 @@
-# EastmoneyMCP · 东方财富妙想 MCP
+<div align="center">
+
+<h1><img src="https://raw.githubusercontent.com/ai-eastmoney/.github/main/profile/mx-logo.png" width="30" height="30" align="absmiddle" alt=""> EastmoneyMCP · 东方财富妙想 MCP</h1>
 
 **简体中文** · [English](./README.en.md)
 
 **让 AI Agent 用自然语言查询金融数据、检索财经资讯与筛选标的。**
+
+</div>
 
 妙想 MCP 通过标准 MCP 协议连接东方财富数据服务，提供股票、基金、债券、指数板块、宏观产业数据，以及公告、研报和新闻检索能力。本仓库提供能力介绍、使用示例与接入指南。
 
