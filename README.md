@@ -6,11 +6,12 @@
 
 **让 AI Agent 用自然语言查询金融数据、检索财经资讯与筛选标的。**
 
+
+🌐 [妙想官网](https://ai.eastmoney.com/skills) · 📘 [官方配置文档](./docs/mcp-install.md) · 🧩 [EastmoneySkills 技能库](https://github.com/ai-eastmoney/EastmoneySkills)
+
 </div>
 
 妙想 MCP 通过标准 MCP 协议连接东方财富数据服务，提供股票、基金、债券、指数板块、宏观产业数据，以及公告、研报和新闻检索能力。本仓库提供能力介绍、使用示例与接入指南。
-
-🌐 [妙想官网](https://ai.eastmoney.com/skills) · 📘 [官方配置文档](./docs/mcp-install.md) · 🧩 [EastmoneySkills 技能库](https://github.com/ai-eastmoney/EastmoneySkills)
 
 ## 🚀 一键接入
 
