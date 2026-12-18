@@ -81,21 +81,48 @@ curl -fsSL https://mxapi.eastmoney.com/mxds/doc/mcp-install.md
 
 ## 🧰 工具清单
 
-| 工具 | 用途 |
-| --- | --- |
-| `mx_ashare_finance_data` | A 股结构化数据 |
-| `mx_hk_finance_data` | 港股结构化数据 |
-| `mx_us_finance_data` | 美股结构化数据 |
-| `mx_fund_finance_data` | 基金结构化数据 |
-| `mx_bond_finance_data` | 债券结构化数据 |
-| `mx_index_block_finance_data` | 指数与板块结构化数据 |
-| `mx_comprehensive_finance_data` | 其他品种、企业及综合查询 |
-| `mx_macro_data` | 宏观、产业和商品指标 |
-| `mx_finance_search_news` | 新闻、研报与机构观点检索 |
-| `mx_finance_search_notice` | 公告与官方披露检索 |
-| `mx_stocks_screener` | 条件筛选与排名 |
+先按任务选工具。查询已知标的时优先选对应品种的查数工具，搭建候选池用筛选工具，找券商观点用新闻与研报检索，找正式披露用公告检索。
 
-工具清单依据当前可见的 11 个妙想 MCP 工具整理，客户端可能为工具名添加服务前缀。各证券数据工具单次最多处理 500 个标的或实体；筛选请求每次只覆盖一个品种，多品种需求应拆分调用。服务更新可能调整工具及范围。
+| 工具 | 何时使用 | 单次批量 |
+| --- | --- | --- |
+| `mx_ashare_finance_data` | 查已知 A 股的证券资料、行情与技术指标、财务与估值、股本股东及公司事件 | 最多 500 只 |
+| `mx_hk_finance_data` | 查已知港股的行情、财务三表、估值、股东、IPO、回购与分红 | 最多 500 只 |
+| `mx_us_finance_data` | 查已知美股的行情、财务三表、估值与盈利预测、股东、IPO 与分红 | 最多 500 只 |
+| `mx_fund_finance_data` | 查已知基金的发行资料、净值与业绩、份额、资产配置和持仓 | 最多 500 只 |
+| `mx_bond_finance_data` | 查已知债券的发行与兑付、报价估值、久期、凸性、评级及转股条款 | 最多 500 只 |
+| `mx_index_block_finance_data` | 查已知指数和板块的点位、涨跌幅、技术指标、估值和成分聚合指标 | 最多 500 个 |
+| `mx_comprehensive_finance_data` | 期货、期权、日韩台德股、发行人及非上市公司等走 MX。理财、外汇、养老金产品和利率走 MQL | MX 最多 500 个标的或实体 |
+| `mx_macro_data` | 查按地区、行业或统计口径发布的经济数据，例如 CPI、社融、产量、库存和产业价格 | — |
+| `mx_stocks_screener` | 用条件或排序找候选标的，例如按估值筛 A 股、按规模筛 ETF | 每次筛一个品种 |
+| `mx_finance_search_news` | 找财经新闻、券商研报、机构评级、目标价与行业观点 | — |
+| `mx_finance_search_notice` | 找公司、基金、债券及交易所正式公告，包括定期报告、分红、并购及监管披露 | — |
+
+### 调用参数
+
+| 参数 | 类型 | 要求 |
+| --- | --- | --- |
+| `query` | 字符串 | 必填。一般填写非空的自然语言问题，并写明主体、指标或事项及时间范围。MQL 通道的后续请求按帮助文档构造 |
+| `profile` | 字符串 | 仅 `mx_comprehensive_finance_data` 支持。可省略，默认 `mx`，使用 MQL 时显式传 `MQL` |
+
+例如，用 `mx_ashare_finance_data` 合并查询两个标的的同口径指标。
+
+```json
+{"query":"查询贵州茅台和五粮液 2025 年年报的营业收入和归母净利润，统一以亿元列示"}
+```
+
+使用 MQL 时，首次调用 `mx_comprehensive_finance_data` 获取帮助。后续保留 `profile: "MQL"`，按返回的帮助构造请求，把所需 JSON 序列化为字符串后传入 `query`。
+
+```json
+{"profile":"MQL","query":"获取使用帮助"}
+```
+
+### 拆分与读取结果
+
+- **批量查数** · 同一工具、同一查询口径下，可合并不同标的或时间。超出上表的批量上限或口径不同时分开查。500 个的批量规则适用于 MX 查数。
+- **多意图和跨品种** · 查 A 股财报和找相关研报时分别调用查数与检索工具。筛 A 股和港股时，分别提交两条筛选请求。
+- **返回值** · 工具响应中的 JSON 字符串包含 `data` 和 `message`。`data` 是数据，`message` 可能说明查询失败或结果仅返回了一部分。读取结果时同时检查两个字段。
+
+部分客户端会在工具名前显示服务前缀，以客户端列出的实际工具名为准。
 
 ## 🧩 与 Skills 配合
 
